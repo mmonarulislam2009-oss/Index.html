@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>X Status Checker</title>
+</head>
+<body>
+    <h2>X অ্যাকাউন্ট স্ট্যাটাস চেক</h2>
+    <input id="username" placeholder="ইউজারনেম লিখুন (যেমন elonmusk)">
+    <button onclick="check()">চেক করুন</button>
+    <p id="result"></p>
+
+    <script>
+        // SocialAPI কী দিয়ে প্রতিস্থাপন করুন
+        const API_KEY = "sk_your_socialapi_key";
+
+        async function check() {
+            const username = document.getElementById('username').value.trim();
+            if (!username) return;
+
+            document.getElementById('result').textContent = "চেক করা হচ্ছে...";
+
+            try {
+                // SocialAPI-তে সরাসরি ব্রাউজার থেকে কল করুন (তারা CORS সমর্থন করে কিনা নিশ্চিত করুন)
+                const response = await fetch(
+                    `https://api.socialapi.tech/v1/user/status?username=${username}`,
+                    {
+                        headers: {
+                            "Authorization": `Bearer ${API_KEY}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+                // অনুমানিত রিটার্ন ফরম্যাট: { status: "alive" | "suspended" | "not_found" }
+                document.getElementById('result').textContent =
+                    `${username} এর স্ট্যাটাস: ${data.status}`;
+            } catch (e) {
+                document.getElementById('result').textContent =
+                    "ত্রুটি: API তে সংযোগ করা যায়নি, CORS সমর্থন করে কিনা বা কী সঠিক কিনা যাচাই করুন";
+            }
+        }
+    </script>
+</body>
+</html>
